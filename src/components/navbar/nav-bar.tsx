@@ -1,0 +1,39 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import Loading from "@/components/shared/loading";
+import { ModeToggle } from "@/components/theme/theme-toggle";
+import { NavLinks } from "./nav-links";
+import { UserIcon } from "./user-icon";
+
+export function Navbar() {
+  return (
+    <div className="border-border bg-background flex w-full justify-center border-b py-2">
+      <nav className="container flex w-full items-center justify-between p-4">
+        {/* Logo */}
+        <div className="flex-1">
+          <Link href="/" className="text-2xl font-bold">
+            Logo
+          </Link>
+        </div>
+
+        {/* Navigation Links - Centered */}
+        <div className="flex flex-1 items-center justify-center space-x-4">
+          <Suspense fallback={<Loading />}>
+            <NavLinks />
+          </Suspense>
+        </div>
+
+        {/* Dark Mode Toggle and User Menu */}
+        <div className="flex flex-1 items-center justify-end gap-4">
+          <Suspense fallback={<Loading />}>
+            <ModeToggle />
+          </Suspense>
+
+          <Suspense fallback={<Loading />}>
+            <UserIcon />
+          </Suspense>
+        </div>
+      </nav>
+    </div>
+  );
+}
