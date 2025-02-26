@@ -14,8 +14,8 @@ const navItems = [
     href: "/dashboard",
   },
   {
-    label: "Wizard",
-    href: "/wizard",
+    label: "Demo",
+    href: "/demo",
   },
 ];
 

@@ -8,6 +8,42 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model Folder {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String
+  files     File[]
+
+  // Self-relation for parent/child folders
+  parentFolderId String?
+  childFolders   Folder[] @relation("FolderToFolder")
+  parentFolder   Folder?  @relation("FolderToFolder", fields: [parentFolderId], references: [id], onDelete: Cascade)
+  User           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("folder")
+}
+
+model File {
+  id           String   @id @default(cuid())
+  name         String
+  type         String
+  size         Int
+  userId       String
+  fileUrl      String
+  createdAt    DateTime @default(now())
+  lastModified DateTime @updatedAt
+
+  User           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Folder         Folder? @relation(fields: [parentFolderId], references: [id], onDelete: Cascade)
+  parentFolderId String?
+
+  @@index([userId, parentFolderId])
+  @@map("file")
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String
@@ -18,35 +54,11 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
-  scores        Day[]
+  files         File[]
+  folders       Folder[]
 
   @@unique([email])
   @@map("user")
-}
-
-model Day {
-  id                    String   @id @default(cuid())
-  date                  DateTime @default(now())
-  score                 Int
-  note                  String?
-  watchedPorn           Boolean
-  masturbated           Boolean
-  usedSocialMedia       Boolean
-  playedVideoGames      Boolean
-  eatenJunkFood         Boolean
-  listenedToMusic       Boolean
-  doneProfessionalWork  Boolean
-  hadGoodSleep          Boolean
-  maintainedGoodHygiene Boolean
-  exercised             Boolean
-  doneChores            Boolean
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
-  userId                String
-  User                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId, date])
-  @@map("day")
 }
 
 model Session {
