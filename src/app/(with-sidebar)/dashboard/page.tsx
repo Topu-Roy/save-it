@@ -13,7 +13,7 @@ export default async function HomePage() {
   return (
     <div className="bg-background flex h-screen w-full">
       <div className="flex h-full w-full flex-col">
-        <Header />
+        <Header email={session.user.email} name={session.user.name} />
         <main className="flex-1 overflow-y-auto p-6">
           <div className="flex items-center justify-between pb-6">
             <h1 className="text-2xl font-semibold">My Files</h1>

@@ -17,10 +17,10 @@ type Props = {
 
 export function Folder({ folderId, folderName, createdAt }: Props) {
   return (
-    <Link href={`/demo/${folderId}`}>
+    <Link href={`/dashboard/${folderId}`}>
       <Card id={folderId}>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium line-clamp-1">{folderName}</CardTitle>
+          <CardTitle className="line-clamp-1 text-sm font-medium">{folderName}</CardTitle>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-8 w-8 p-0">

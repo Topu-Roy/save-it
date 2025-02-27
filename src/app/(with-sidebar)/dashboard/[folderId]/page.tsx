@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { checkAuth } from "@/actions/helpers";
+import { checkAuth } from "@/lib/auth/auth-server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Header } from "../_components/header";
 import { AddNewFolderBtn } from "../_components/shared/add-new-folder-btn";
@@ -15,7 +15,7 @@ export default async function FolderIdScreen({ params }: { params: Promise<{ fol
   return (
     <div className="bg-background flex h-screen w-full">
       <div className="flex h-full w-full flex-col">
-        <Header />
+        <Header email={session.user.email} name={session.user.name} />
         <main className="flex-1 overflow-y-auto p-6">
           <div className="flex items-center justify-between pb-6">
             <h1 className="text-2xl font-semibold">My Files</h1>
@@ -25,7 +25,7 @@ export default async function FolderIdScreen({ params }: { params: Promise<{ fol
             </div>
           </div>
           <Suspense fallback={<Skeleton className="w-2xs mb-4 h-8" />}>
-            <RenderBreadcrumb folderId={folderId} />
+            <RenderBreadcrumb folderId={folderId} userId={session.user.id} />
           </Suspense>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <Suspense

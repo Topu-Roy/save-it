@@ -21,7 +21,7 @@ export function UploadBtn() {
           type: "success",
           button: {
             label: "Okay",
-            onClick: () => router.refresh(),
+            onClick: () => toast.dismiss(),
           },
         });
 

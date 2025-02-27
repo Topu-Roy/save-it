@@ -1,5 +1,3 @@
-"use client";
-
 import { Bell, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
-export function Header() {
+export function Header({ name, email }: { name: string; email: string }) {
   return (
     <header className="flex w-full items-center justify-between border-b px-6 py-4">
       <div className="flex items-center">
@@ -38,14 +36,14 @@ export function Header() {
           <DropdownMenuContent className="w-56" align="end" forceMount>
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium leading-none">John Doe</p>
-                <p className="text-muted-foreground text-xs leading-none">john@example.com</p>
+                <p className="text-sm font-medium leading-none">{name}</p>
+                <p className="text-muted-foreground text-xs leading-none">{email}</p>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem>Sign out</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive">Sign out</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
