@@ -1,0 +1,27 @@
+import { db } from "@/server/db";
+import { File } from "./file";
+
+export async function RenderFiles({ userId, folderId }: { userId: string; folderId: string | null }) {
+  const files = await db.file.findMany({
+    where: {
+      userId: userId,
+      parentFolderId: folderId,
+    },
+    select: {
+      id: true,
+      name: true,
+      type: true,
+      size: true,
+      fileUrl: true,
+      lastModified: true,
+    },
+  });
+
+  return (
+    <>
+      {files.map(file => (
+        <File key={file.id} name={file.name} type={file.type} size={file.size} modified={file.lastModified} />
+      ))}
+    </>
+  );
+}

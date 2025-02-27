@@ -26,6 +26,7 @@ export async function getAllRootItemsAction() {
   const filesPromise = db.file.findMany({
     where: {
       userId: session.user.id,
+      parentFolderId: null,
     },
     select: {
       id: true,

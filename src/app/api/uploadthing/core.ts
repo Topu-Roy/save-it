@@ -1,6 +1,7 @@
 import { db } from "@/server/db";
 import { createUploadthing, type FileRouter } from "uploadthing/next";
 import { UploadThingError } from "uploadthing/server";
+import { z } from "zod";
 import { getServerSession } from "@/lib/auth/auth-server";
 
 const f = createUploadthing();
@@ -20,8 +21,16 @@ export const ourFileRouter = {
   })
     // Set permissions and file types for this FileRoute
     .middleware(async ({ req }) => {
-      const url = new URL(req.url);
-      const folderId = url.searchParams.get("folderId");
+      const referer = req.headers.get("referer");
+      const url = new URL(referer ?? "");
+
+      // Remove trailing slash if present
+      const pathnameWithoutTrailingSlash = url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : url.pathname;
+
+      // Split the normalized path into segments and Extract the last segment
+      const folderId = pathnameWithoutTrailingSlash.split("/").pop();
+
+      const { data: validatedFolderId } = z.string().cuid().safeParse(folderId);
 
       // This code runs on your server before upload
       const session = await getServerSession();
@@ -30,7 +39,7 @@ export const ourFileRouter = {
       if (!session?.user.id) throw new UploadThingError("Unauthorized");
 
       // Whatever is returned here is accessible in onUploadComplete as `metadata`
-      return { userId: session.user.id, folderId };
+      return { userId: session.user.id, folderId: validatedFolderId };
     })
     .onUploadComplete(async ({ metadata, file }) => {
       // This code RUNS ON YOUR SERVER after upload
@@ -42,7 +51,7 @@ export const ourFileRouter = {
           size: file.size,
           type: file.type,
           fileUrl: file.ufsUrl,
-          parentFolderId: metadata.folderId,
+          parentFolderId: metadata.folderId ?? null,
         },
         select: {
           id: true,

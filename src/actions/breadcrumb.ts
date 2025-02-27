@@ -3,20 +3,23 @@
 import { db } from "@/server/db";
 import { checkAuth } from "./helpers";
 
-export async function getFileBreadcrumbAction(folderId: string) {
+export async function getFileBreadcrumbAction(folderId: string | null) {
   const session = await checkAuth({ onError: "redirect" });
+  // Root folder breadcrumb
+  const breadcrumb = [{ id: null, name: "root" }] as {
+    id: string | null;
+    name: string;
+  }[];
 
-  // First, get the file and its immediate parent folder
-  const folder = await db.folder.findUnique({
+  if (!folderId) return breadcrumb;
+
+  // First, get the current folder
+  const folder = await db.folder.findFirst({
     where: { id: folderId, userId: session.user.id },
     select: {
       id: true,
-      parentFolder: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
+      name: true,
+      parentFolderId: true,
     },
   });
 
@@ -24,20 +27,18 @@ export async function getFileBreadcrumbAction(folderId: string) {
     throw new Error("Folder not found");
   }
 
-  // If folder has no parent folder, return just the root
-  if (!folder.parentFolder) {
-    return [{ id: null, name: "root" }];
-  }
+  // Create an array to collect all folders in the path
+  const folderPath = [];
 
-  // Initialize breadcrumb with folder at the end
-  const breadcrumb = [{ id: folder.parentFolder.id, name: folder.parentFolder.name }];
+  // Add the current folder
+  folderPath.push({ id: folder.id, name: folder.name });
 
-  // Start with the immediate parent folder
-  let currentFolderId = folder.parentFolder.id;
+  // Start with the parent folder
+  let currentFolderId = folder.parentFolderId;
 
   // Loop until we reach the root (a folder with no parent)
   while (currentFolderId) {
-    const folder = await db.folder.findUnique({
+    const parentFolder = await db.folder.findFirst({
       where: { id: currentFolderId, userId: session.user.id },
       select: {
         id: true,
@@ -46,13 +47,18 @@ export async function getFileBreadcrumbAction(folderId: string) {
       },
     });
 
-    if (!folder?.parentFolderId) break;
+    if (!parentFolder) break;
 
-    // Add this folder to the beginning of the breadcrumb array
-    breadcrumb.unshift({ id: folder.id, name: folder.name });
+    // Add this folder to the path
+    folderPath.push({ id: parentFolder.id, name: parentFolder.name });
 
     // Move up to the parent folder (if any)
-    currentFolderId = folder.parentFolderId;
+    currentFolderId = parentFolder.parentFolderId;
+  }
+
+  // Now add the folders to the breadcrumb in reverse order (from parent to child)
+  for (let i = folderPath.length - 1; i >= 0; i--) {
+    breadcrumb.push(folderPath[i]);
   }
 
   return breadcrumb;

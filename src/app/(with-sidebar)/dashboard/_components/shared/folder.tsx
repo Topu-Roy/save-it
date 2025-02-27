@@ -1,10 +1,5 @@
-"use client";
-
-import { getFileBreadcrumbAction } from "@/actions/breadcrumb";
 import { FolderIcon, MoreVertical } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useQueryState } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -21,21 +16,11 @@ type Props = {
 };
 
 export function Folder({ folderId, folderName, createdAt }: Props) {
-  //   const [_, setFolder] = useQueryState("folder");
-  const router = useRouter();
-
-  async function handleClick() {
-    router.push(`/demo/${folderId}`);
-    // setFolder(folderId);
-    // const items = await getFileBreadcrumbAction(folderId);
-    // console.log(items);
-  }
-
   return (
     <Link href={`/demo/${folderId}`}>
-      <Card onClick={handleClick} id={folderId}>
+      <Card id={folderId}>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">{folderName}</CardTitle>
+          <CardTitle className="text-sm font-medium line-clamp-1">{folderName}</CardTitle>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-8 w-8 p-0">

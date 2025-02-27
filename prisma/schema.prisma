@@ -22,7 +22,7 @@ model Folder {
   parentFolder   Folder?  @relation("FolderToFolder", fields: [parentFolderId], references: [id], onDelete: Cascade)
   User           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([userId])
+  @@index([userId, parentFolderId])
   @@map("folder")
 }
 

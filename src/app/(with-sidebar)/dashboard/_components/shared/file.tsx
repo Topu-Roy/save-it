@@ -1,5 +1,4 @@
-import type { File as FileType } from "@prisma/client";
-import { FileIcon, FolderIcon, MoreVertical } from "lucide-react";
+import { FileIcon, MoreVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -9,11 +8,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function File({ file }: { file: FileType }) {
+type Props = {
+  name: string;
+  type: string;
+  size: number;
+  modified: Date;
+};
+
+export function File({ name, type, size, modified }: Props) {
   return (
-    <Card id={file.id}>
+    <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{file.name}</CardTitle>
+        <CardTitle className="line-clamp-1 text-sm font-medium">{name}</CardTitle>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
@@ -29,15 +35,11 @@ export function File({ file }: { file: FileType }) {
         </DropdownMenu>
       </CardHeader>
       <CardContent>
-        {file.type === "folder" ? (
-          <FolderIcon className="h-10 w-10 text-blue-500" />
-        ) : (
-          <FileIcon className="h-10 w-10 text-gray-500" />
-        )}
+        <FileIcon className="h-10 w-10 text-gray-500" />
       </CardContent>
       <CardFooter className="text-muted-foreground text-xs">
-        <div>{file.size}</div>
-        <div className="ml-auto">{new Date(file.createdAt).toLocaleString()}</div>
+        <div className="mr-2">{size}</div> (<div>{type}</div>)
+        <div className="ml-auto">{modified.toLocaleString()}</div>
       </CardFooter>
     </Card>
   );

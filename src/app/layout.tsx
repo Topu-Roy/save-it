@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import QueryProvider from "@/tanstack-query/query-provider";
+import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { Provider } from "jotai";
+import { extractRouterConfig } from "uploadthing/server";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import { Navbar } from "../components/navbar/nav-bar";
+import { ourFileRouter } from "./api/uploadthing/core";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,6 +35,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <QueryProvider>
             <Provider>
+              <NextSSRPlugin routerConfig={extractRouterConfig(ourFileRouter)} />
               {children}
               <Toaster />
             </Provider>
