@@ -1,0 +1,11 @@
+show the upload drop-zone if there are no files in the folder
+responsiveness
+dark mode
+userIcon on the header, logout btn
+dal
+remove unused files and packages or dependencies
+make a home page/ landing page
+add subtle animations
+improve performance
+add comments to the code
+make it more readable and simple
