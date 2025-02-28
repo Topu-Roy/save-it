@@ -1,11 +1,15 @@
-show the upload drop-zone if there are no files in the folder
-responsiveness
-dark mode
-userIcon on the header, logout btn
-dal
-remove unused files and packages or dependencies
-make a home page/ landing page
-add subtle animations
+show the upload drop-zone if there are no files in the folder ✅
+userIcon on the header, logout btn ✅
+dark mode ✅
+search
+rename, delete, download
 improve performance
 add comments to the code
 make it more readable and simple
+remove unused files and packages or dependencies
+responsiveness
+add subtle animations
+make a home page/ landing page
+
+
+avatar breadcrumb button card dialog dropdown-menu form input label popover separator sheet sidebar skeleton sonner tabs tooltip

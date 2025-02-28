@@ -4,6 +4,7 @@ import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { UploadButton } from "@/lib/uploadthing";
+import { cn } from "@/lib/utils";
 import { customToast } from "@/components/shared/custom-toast";
 import Loading from "@/components/shared/loading";
 
@@ -13,7 +14,7 @@ export function UploadBtn() {
   return (
     <UploadButton
       endpoint="imageUploader"
-      className="ut-button:w-auto ut-button:inline-flex ut-button:items-center ut-button:justify-center ut-button:rounded-md ut-button:text-sm ut-button:font-medium ut-button:ring-offset-background ut-button:transition-colors ut-button:focus-visible:outline-none ut-button:focus-visible:ring-2 ut-button:focus-visible:ring-ring ut-button:focus-visible:ring-offset-2 ut-button:disabled:pointer-events-none ut-button:disabled:opacity-50 ut-button:h-10 ut-button:px-4 ut-button:py-2 ut-button:bg-primary ut-button:text-primary-foreground ut-button:hover:bg-primary/90 ut-button:ut-readying:bg-primary/70 ut-button:ut-uploading:bg-primary/50 ut-allowed-content:hidden ut-container:inline-flex ut-label:text-sm ut-label:font-medium ut-upload-icon:mr-2 ut-upload-icon:h-4 ut-upload-icon:w-4"
+      className="ut-button:w-auto ut-button:inline-flex ut-button:items-center ut-button:justify-center ut-button:rounded-md ut-button:text-sm ut-button:font-medium ut-button:ring-offset-background ut-button:transition-colors ut-button:focus-visible:outline-none ut-button:focus-visible:ring-2 ut-button:focus-visible:ring-ring ut-button:focus-visible:ring-offset-2 ut-button:disabled:pointer-events-none ut-button:disabled:opacity-50 ut-button:h-10 ut-button:px-4 ut-button:py-0 ut-button:bg-primary ut-button:text-primary-foreground ut-button:hover:bg-primary/90 ut-button:ut-readying:bg-primary/70 ut-button:ut-uploading:bg-primary/50 ut-allowed-content:hidden ut-container:inline-flex ut-label:text-sm ut-label:font-medium"
       onClientUploadComplete={() => {
         customToast({
           title: "Successfully uploaded!",
@@ -49,6 +50,9 @@ export function UploadBtn() {
             onClick: () => toast.dismiss(),
           },
         });
+      }}
+      config={{
+        cn: cn,
       }}
     />
   );

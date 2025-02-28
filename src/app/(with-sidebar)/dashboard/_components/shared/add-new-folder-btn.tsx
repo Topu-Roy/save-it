@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useCreateFolderMutation } from "@/tanstack-query/hooks/folder";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { customToast } from "@/components/shared/custom-toast";
 import Loading from "@/components/shared/loading";
@@ -22,6 +23,7 @@ export function AddNewFolderBtn({ folderId }: { folderId: string | null }) {
   const [open, setOpen] = useState(false);
   const { mutate: createFolder, isPending } = useCreateFolderMutation();
   const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
 
   function createNewFolder() {
     createFolder(
@@ -41,6 +43,8 @@ export function AddNewFolderBtn({ folderId }: { folderId: string | null }) {
               onClick: () => toast.dismiss(),
             },
           });
+
+          router.refresh();
         },
         onError(error) {
           customToast({
@@ -60,7 +64,7 @@ export function AddNewFolderBtn({ folderId }: { folderId: string | null }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="flex items-center justify-center gap-2">
+        <Button className="flex h-10 items-center justify-center gap-2">
           Folder <Plus />
         </Button>
       </DialogTrigger>

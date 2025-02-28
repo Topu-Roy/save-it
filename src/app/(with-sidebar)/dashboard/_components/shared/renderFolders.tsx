@@ -1,4 +1,5 @@
 import { db } from "@/server/db";
+import { SetDropzoneFolderState } from "./dropzone-folder-state";
 import { Folder } from "./folder";
 
 export async function RenderFolders({ userId, folderId }: { userId: string; folderId: string | null }) {
@@ -11,16 +12,12 @@ export async function RenderFolders({ userId, folderId }: { userId: string; fold
       id: true,
       name: true,
       createdAt: true,
-      updatedAt: true,
-      userId: true,
-      parentFolderId: true,
-      files: true,
-      parentFolder: true,
     },
   });
 
   return (
     <>
+      <SetDropzoneFolderState folderCount={folders.length} />
       {folders.map(folder => (
         <Folder key={folder.id} folderId={folder.id} folderName={folder.name} createdAt={folder.createdAt} />
       ))}

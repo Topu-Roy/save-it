@@ -1,4 +1,5 @@
 import { db } from "@/server/db";
+import { SetDropzoneFileState } from "./dropzone-file-state";
 import { File } from "./file";
 
 export async function RenderFiles({ userId, folderId }: { userId: string; folderId: string | null }) {
@@ -19,6 +20,7 @@ export async function RenderFiles({ userId, folderId }: { userId: string; folder
 
   return (
     <>
+      <SetDropzoneFileState fileCount={files.length} />
       {files.map(file => (
         <File key={file.id} name={file.name} type={file.type} size={file.size} modified={file.lastModified} />
       ))}

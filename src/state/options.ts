@@ -19,3 +19,13 @@ export const isAnyOptionIsNullAtom = atom(get => {
 
   return !negativeOptions.isPumpedUp;
 });
+
+export const fileCountAtom = atom(1);
+export const folderCountAtom = atom(1);
+
+export const shouldShowUploadDropzoneAtom = atom(get => {
+  const fileCount = get(fileCountAtom);
+  const folderCount = get(folderCountAtom);
+
+  return fileCount === 0 && folderCount === 0;
+});

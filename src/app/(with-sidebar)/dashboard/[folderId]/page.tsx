@@ -5,6 +5,7 @@ import { Header } from "../_components/header";
 import { AddNewFolderBtn } from "../_components/shared/add-new-folder-btn";
 import { RenderFiles } from "../_components/shared/renderFiles";
 import { RenderFolders } from "../_components/shared/renderFolders";
+import { RenderUploadDropzone } from "../_components/shared/renderUploadDropzone";
 import { UploadBtn } from "../_components/shared/uploadBtn";
 import { RenderBreadcrumb } from "./_components/breadcrumb";
 
@@ -51,6 +52,7 @@ export default async function FolderIdScreen({ params }: { params: Promise<{ fol
               <RenderFiles userId={session.user.id} folderId={folderId} />
             </Suspense>
           </div>
+            <RenderUploadDropzone />
         </main>
       </div>
     </div>
