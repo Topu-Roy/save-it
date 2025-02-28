@@ -10,6 +10,3 @@ remove unused files and packages or dependencies
 responsiveness
 add subtle animations
 make a home page/ landing page
-
-
-avatar breadcrumb button card dialog dropdown-menu form input label popover separator sheet sidebar skeleton sonner tabs tooltip

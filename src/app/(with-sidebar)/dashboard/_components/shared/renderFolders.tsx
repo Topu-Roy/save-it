@@ -7,6 +7,7 @@ export async function RenderFolders({ userId, folderId }: { userId: string; fold
     where: {
       userId: userId,
       parentFolderId: folderId,
+      isTrashed: false,
     },
     select: {
       id: true,

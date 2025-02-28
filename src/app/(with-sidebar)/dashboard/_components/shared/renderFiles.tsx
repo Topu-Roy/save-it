@@ -7,6 +7,7 @@ export async function RenderFiles({ userId, folderId }: { userId: string; folder
     where: {
       userId: userId,
       parentFolderId: folderId,
+      isTrashed: false,
     },
     select: {
       id: true,
@@ -22,7 +23,14 @@ export async function RenderFiles({ userId, folderId }: { userId: string; folder
     <>
       <SetDropzoneFileState fileCount={files.length} />
       {files.map(file => (
-        <File key={file.id} name={file.name} type={file.type} size={file.size} modified={file.lastModified} />
+        <File
+          key={file.id}
+          fileId={file.id}
+          name={file.name}
+          type={file.type}
+          size={file.size}
+          modified={file.lastModified}
+        />
       ))}
     </>
   );
