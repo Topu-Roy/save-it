@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { customToast } from "@/components/shared/custom-toast";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,7 +30,7 @@ export function DropdownFileActions({ fileId, name }: { fileId: string; name: st
   const { mutateAsync: deleteFilePermanently, isPending: isDeletePending } = useDeleteFilePermanentlyMutation();
 
   function handleRenameFileClick() {
-    renameFile(
+    void renameFile(
       {
         fileId,
         name: newNameRef.current?.value ?? "",
@@ -106,7 +106,7 @@ export function DropdownFileActions({ fileId, name }: { fileId: string; name: st
   }
 
   function handleMoveFileToTrashClick() {
-    moveFileToTrash(
+    void moveFileToTrash(
       {
         fileId,
       },
@@ -154,7 +154,7 @@ export function DropdownFileActions({ fileId, name }: { fileId: string; name: st
   }
 
   function handleDeleteFilePermanentlyClick() {
-    deleteFilePermanently(
+    void deleteFilePermanently(
       {
         fileId,
       },
@@ -210,7 +210,7 @@ export function DropdownFileActions({ fileId, name }: { fileId: string; name: st
             <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="end" className="space-y-2">
           <DropdownMenuItem onClick={() => setIsOpen(true)}>Rename</DropdownMenuItem>
           <DropdownMenuItem onClick={handleMoveFileToTrashClick} disabled={isMoveFileToTrashPending}>
             {isMoveFileToTrashPending ? "Moving..." : "Move to trash"}

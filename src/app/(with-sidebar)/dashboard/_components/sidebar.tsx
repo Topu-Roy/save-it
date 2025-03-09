@@ -1,6 +1,6 @@
 "use client";
 
-import { File, FolderOpen, GalleryVerticalEnd, Home, Settings, Star, Trash } from "lucide-react";
+import { File, GalleryVerticalEnd, Home, Settings, Star, Trash } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg">
-              <div className="bg-primary text-primary-foreground flex aspect-square size-8 items-center justify-center rounded-sm">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-sm bg-primary text-primary-foreground">
                 <GalleryVerticalEnd className="size-4" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">

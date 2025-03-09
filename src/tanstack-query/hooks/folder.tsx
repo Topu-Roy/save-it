@@ -6,6 +6,7 @@ import {
   deleteFolderPermanentlyAction,
   moveFolderToTrashAction,
   renameFolderAction,
+  restoreFolderAction,
 } from "@/actions/folder-action";
 
 export function useCreateFolderMutation() {
@@ -36,6 +37,14 @@ export function useMoveFolderToTrashMutation() {
   return useMutation({
     mutationFn: async ({ folderId }: { folderId: string }) => {
       return await moveFolderToTrashAction({ folderId });
+    },
+  });
+}
+
+export function useRestoreFolderMutation() {
+  return useMutation({
+    mutationFn: async ({ folderId }: { folderId: string }) => {
+      return await restoreFolderAction({ folderId });
     },
   });
 }

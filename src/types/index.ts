@@ -1,4 +1,4 @@
-import { Folder } from "@prisma/client";
+import { type Folder } from "@prisma/client";
 
 export type FolderType = Omit<Folder, "createdAt" | "updatedAt">;
 

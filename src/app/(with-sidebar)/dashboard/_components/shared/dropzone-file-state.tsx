@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { fileCountAtom, shouldShowUploadDropzoneAtom } from "@/state/options";
+import { fileCountAtom } from "@/state/options";
 import { useSetAtom } from "jotai";
 
 type Props = {
@@ -13,7 +13,7 @@ export function SetDropzoneFileState({ fileCount }: Props) {
 
   useEffect(() => {
     setFileCount(fileCount);
-  }, [fileCount]);
+  }, [fileCount, setFileCount]);
 
   return null;
 }

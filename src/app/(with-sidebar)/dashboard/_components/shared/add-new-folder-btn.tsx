@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { customToast } from "@/components/shared/custom-toast";
-import Loading from "@/components/shared/loading";
+import { Loading } from "@/components/shared/loading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -33,7 +33,19 @@ export function AddNewFolderBtn({ folderId }: { folderId: string | null }) {
       },
       {
         onSettled: () => setOpen(false),
-        onSuccess() {
+        onSuccess(data) {
+          if (data.success === false) {
+            customToast({
+              title: "Could not create folder!",
+              description: "Something went wrong.",
+              type: "error",
+              button: {
+                label: "Okay",
+                onClick: () => toast.dismiss(),
+              },
+            });
+            return;
+          }
           customToast({
             title: "Successfully created!",
             description: "Folder created successfully.",

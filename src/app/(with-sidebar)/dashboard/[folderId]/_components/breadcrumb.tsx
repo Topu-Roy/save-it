@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/breadcrumb";
 
 export async function RenderBreadcrumb({ folderId, userId }: { folderId: string | null; userId: string }) {
-  // Root folder breadcrumb
   const breadcrumb = [{ id: null, name: "root" }] as {
     id: string | null;
     name: string;

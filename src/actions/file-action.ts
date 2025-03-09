@@ -165,3 +165,49 @@ export async function moveFileToTrashAction({
     success: true,
   };
 }
+
+type RestoreFileActionReturnTypes =
+  | {
+      error: "server-error" | "file-not-found" | "unauthorized";
+      success: false;
+    }
+  | {
+      error: null;
+      success: true;
+    };
+
+export async function restoreFileAction({ fileId }: { fileId: string }): Promise<RestoreFileActionReturnTypes> {
+  const session = await checkAuth({ onError: "redirect" });
+
+  if (!fileId) {
+    return {
+      error: "server-error",
+      success: false,
+    };
+  }
+
+  const file = await db.file.update({
+    where: {
+      id: fileId,
+      userId: session.user.id,
+    },
+    data: {
+      isTrashed: false,
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  if (!file) {
+    return {
+      error: "file-not-found",
+      success: false,
+    };
+  }
+
+  return {
+    error: null,
+    success: true,
+  };
+}

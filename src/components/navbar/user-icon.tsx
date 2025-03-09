@@ -5,7 +5,7 @@ import { User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSession } from "@/lib/auth/auth-client";
-import Loading from "@/components/shared/loading";
+import { Loading } from "@/components/shared/loading";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -47,10 +47,10 @@ export function UserIcon() {
                 alt="avatar"
                 width={100}
                 height={100}
-                className="ring-primary aspect-square rounded-full ring-1"
+                className="aspect-square rounded-full ring-1 ring-primary"
               />
 
-              <p className="text-primary font-semibold">{session?.user.name}</p>
+              <p className="font-semibold text-primary">{session?.user.name}</p>
               <p className="text-muted-foreground">{session?.user.email}</p>
               <SignOutBtn />
             </div>

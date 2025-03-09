@@ -2,11 +2,6 @@
 
 import { useRef, useState } from "react";
 import {
-  useDeleteFilePermanentlyMutation,
-  useMoveFileToTrashMutation,
-  useRenameFileMutation,
-} from "@/tanstack-query/hooks/file";
-import {
   useDeleteFolderPermanentlyMutation,
   useMoveFolderToTrashMutation,
   useRenameFolderMutation,
@@ -36,7 +31,7 @@ export function DropdownFolderActions({ folderId, name }: { folderId: string; na
     useDeleteFolderPermanentlyMutation();
 
   function handleRenameFolderClick() {
-    renameFolder(
+    void renameFolder(
       {
         folderId,
         name: newNameRef.current?.value ?? "",
@@ -112,7 +107,7 @@ export function DropdownFolderActions({ folderId, name }: { folderId: string; na
   }
 
   function handleMoveFolderToTrashClick() {
-    moveFolderToTrash(
+    void moveFolderToTrash(
       {
         folderId,
       },
@@ -160,7 +155,7 @@ export function DropdownFolderActions({ folderId, name }: { folderId: string; na
   }
 
   function handleDeleteFolderPermanentlyClick() {
-    deleteFolderPermanently(
+    void deleteFolderPermanently(
       {
         folderId,
       },
@@ -216,7 +211,7 @@ export function DropdownFolderActions({ folderId, name }: { folderId: string; na
             <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="end" className="space-y-2">
           <DropdownMenuItem onClick={() => setIsOpen(true)}>Rename</DropdownMenuItem>
           <DropdownMenuItem onClick={handleMoveFolderToTrashClick} disabled={isMoveFolderToTrashPending}>
             {isMoveFolderToTrashPending ? "Moving..." : "Move to trash"}

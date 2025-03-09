@@ -13,7 +13,7 @@ export function SetDropzoneFolderState({ folderCount }: Props) {
 
   useEffect(() => {
     setFolderCount(folderCount);
-  }, [folderCount]);
+  }, [folderCount, setFolderCount]);
 
   return null;
 }

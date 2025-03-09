@@ -1,7 +1,9 @@
 show the upload drop-zone if there are no files in the folder ✅
 userIcon on the header, logout btn ✅
 dark mode ✅
-search
+search 
+fix dialog ui
+Preview file
 rename, delete, download
 improve performance
 add comments to the code

@@ -1,18 +1,20 @@
 import { Suspense } from "react";
+import { CloudIcon } from "lucide-react";
 import Link from "next/link";
-import Loading from "@/components/shared/loading";
+import { Loading } from "@/components/shared/loading";
 import { ModeToggle } from "@/components/theme/theme-toggle";
 import { NavLinks } from "./nav-links";
 import { UserIcon } from "./user-icon";
 
 export function Navbar() {
   return (
-    <div className="border-border bg-background flex w-full justify-center border-b py-2">
+    <div className="flex w-full justify-center border-b border-border bg-background py-2">
       <nav className="container flex w-full items-center justify-between p-4">
         {/* Logo */}
         <div className="flex-1">
-          <Link href="/" className="text-2xl font-bold">
-            Logo
+          <Link href="/" className="inline-flex items-center justify-center gap-2 text-2xl font-bold">
+            <CloudIcon className="size-8 text-primary" />
+            <span className="text-xl font-bold">Save-It</span>
           </Link>
         </div>
 

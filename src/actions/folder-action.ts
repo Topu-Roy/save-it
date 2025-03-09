@@ -229,3 +229,62 @@ export async function moveFolderToTrashAction({
     success: true,
   };
 }
+
+type RestoreFolderActionReturnTypes =
+  | {
+      error: "server-error" | "file-not-found" | "unauthorized";
+      success: false;
+    }
+  | {
+      error: null;
+      success: true;
+    };
+
+export async function restoreFolderAction({
+  folderId,
+}: {
+  folderId: string;
+}): Promise<RestoreFolderActionReturnTypes> {
+  const session = await checkAuth({ onError: "redirect" });
+
+  if (!folderId) {
+    return {
+      error: "server-error",
+      success: false,
+    };
+  }
+
+  try {
+    const folder = await db.folder.update({
+      where: {
+        id: folderId,
+        userId: session.user.id,
+      },
+      data: {
+        isTrashed: false,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!folder) {
+      return {
+        error: "file-not-found",
+        success: false,
+      };
+    }
+  } catch (error) {
+    if (error instanceof Error) {
+      return {
+        error: "server-error",
+        success: false,
+      };
+    }
+  }
+
+  return {
+    error: null,
+    success: true,
+  };
+}

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Navbar } from "@/components/navbar/nav-bar";
-import Loading from "@/components/shared/loading";
+import { Loading } from "@/components/shared/loading";
 import { AuthStatus } from "./_components/signInButton";
 
 export default function Home() {
@@ -8,8 +8,8 @@ export default function Home() {
     <>
       <Navbar />
 
-      <main className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center p-4">
-        <h1 className="from-primary to-secondary mb-8 bg-gradient-to-r bg-clip-text text-center text-4xl font-bold text-transparent md:text-6xl">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4 text-foreground">
+        <h1 className="mb-8 bg-gradient-to-r from-primary to-secondary bg-clip-text text-center text-4xl font-bold text-transparent md:text-6xl">
           Revolt Against Dopamine Slavery
         </h1>
 

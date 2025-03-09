@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Loading from "@/components/shared/loading";
+import { Loading } from "@/components/shared/loading";
 import { RenderAuthCard } from "./_components/renderAuthCard";
 
 //TODO: Skeleton
